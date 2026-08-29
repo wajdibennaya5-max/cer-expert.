@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Identite visuelle
+   Le cuivre est le materiau commun aux deux metiers : fil electrique et tuyau.
+   Neuf, il est chaud et rouge (electricite) ; oxyde, il vire au vert-de-gris
+   (eau, plomberie). Toute la palette part de la : cuivre -> patine.
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-nuit: #0a0c10;
+  --color-ardoise: #12161d;
+  --color-ardoise-clair: #1b2029;
+  --color-cuivre: #d9843f;
+  --color-cuivre-clair: #f0a765;
+  --color-patine: #4fb3a4;
+  --color-patine-clair: #7fd8c9;
+  --color-craie: #ece7df;
+  --color-fumee: #8d95a2;
+  --color-alerte: #e05b4b;
+
+  --font-display: var(--police-titre), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--police-texte), system-ui, sans-serif;
+  --font-mono: var(--police-data), ui-monospace, monospace;
+
+  --radius-panneau: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+  --trace: linear-gradient(90deg, transparent, var(--color-cuivre), var(--color-patine), transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-nuit);
+  color: var(--color-craie);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  /* Halo froid en haut a droite, halo chaud en bas a gauche : les deux metiers. */
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(79 179 164 / 0.14), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 30%, rgb(217 132 63 / 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Titres : graisse haute, interlettrage resserre, casse phrase. */
+.titre {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Etiquette de section : petite capitale monospace precedee d'un tiret de cuivre. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-fumee);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--color-cuivre);
+}
+
+.verre {
+  background: rgb(18 22 29 / 0.72);
+  border: 1px solid rgb(236 231 223 / 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-panneau);
+}
+.verre-clair {
+  background: rgb(236 231 223 / 0.04);
+  border: 1px solid rgb(236 231 223 / 0.09);
+  border-radius: var(--radius-panneau);
+}
+
+/* Liseré vivant : le fil de cuivre qui traverse le site. */
+.filet {
+  height: 1px;
+  width: 100%;
+  background: var(--trace);
+  opacity: 0.5;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  min-height: 48px; /* confort tactile */
+}
+.bouton-primaire {
+  background: linear-gradient(120deg, var(--color-cuivre), var(--color-cuivre-clair));
+  color: #17110a;
+  box-shadow: 0 10px 30px -12px rgb(217 132 63 / 0.8);
+}
+.bouton-primaire:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgb(217 132 63 / 0.9);
+}
+.bouton-secondaire {
+  border: 1px solid rgb(236 231 223 / 0.18);
+  color: var(--color-craie);
+  background: rgb(236 231 223 / 0.03);
+}
+.bouton-secondaire:hover {
+  border-color: var(--color-patine);
+  color: var(--color-patine-clair);
+  transform: translateY(-2px);
+}
+
+/* Etat de focus visible partout, y compris au clavier seul. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-patine-clair);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.champ {
+  width: 100%;
+  background: rgb(10 12 16 / 0.6);
+  border: 1px solid rgb(236 231 223 / 0.12);
+  border-radius: 0.75rem;
+  padding: 0.8rem 1rem;
+  color: var(--color-craie);
+  font-size: 1rem; /* >= 16px : evite le zoom automatique sur iOS */
+  min-height: 48px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.champ:focus {
+  border-color: var(--color-patine);
+  box-shadow: 0 0 0 3px rgb(79 179 164 / 0.15);
+  outline: none;
+}
+.champ::placeholder { color: rgb(141 149 162 / 0.7); }
+.champ[aria-invalid="true"] { border-color: var(--color-alerte); }
+
+.erreur-champ {
+  color: #ff9c8f;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+/* Reveal au defilement : la classe .vu est posee par un IntersectionObserver. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.vu { opacity: 1; transform: none; }
+
+/* Le trace de cuivre se dessine une fois, a l'arrivee sur la page. */
+@keyframes tracer {
+  to { stroke-dashoffset: 0; }
+}
+.trace-anim {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: tracer 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes impulsion {
+  0% { offset-distance: 0%; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  border: 1px solid currentColor;
+}
+
+/* Barre d'actions fixe en bas d'ecran sur mobile. */
+.barre-mobile {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .trace-anim { stroke-dashoffset: 0; }
+}
+
+/* Impression : le client imprime souvent son recapitulatif de demande. */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
