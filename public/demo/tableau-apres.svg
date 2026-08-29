@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2a15"/><stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <path d="M100 120 L100 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M190 120 L190 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M280 120 L280 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M370 120 L370 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M460 120 L460 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M550 120 L550 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M640 120 L640 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M730 120 L730 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M820 120 L820 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M910 120 L910 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/><path d="M1000 120 L1000 480" stroke="#ECE7DF" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+  <text x="60" y="700" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#ECE7DF">Tableau électrique — après</text>
+  <text x="60" y="750" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#ECE7DF" opacity="0.7">Exemple de démonstration</text>
+</svg>

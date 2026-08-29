@@ -1,0 +1,37 @@
+# Deploiement complet : application + PostgreSQL.
+# Avant de lancer : cp .env.example .env puis remplissez les valeurs.
+services:
+  base:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cuivre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definissez POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-cuivre}
+    volumes:
+      - donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cuivre}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  site:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      base:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cuivre}:${POSTGRES_PASSWORD}@base:5432/${POSTGRES_DB:-cuivre}
+      AUTH_SECRET: ${AUTH_SECRET:?definissez AUTH_SECRET dans .env}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    volumes:
+      - photos:/app/public/uploads
+
+volumes:
+  donnees:
+  photos:
