@@ -9,7 +9,9 @@ réalisations, avis, messages et informations de l'entreprise. Aucune ligne de c
 
 ## 1. Démarrer en 5 minutes
 
-Il vous faut **Node.js 20 ou plus** ([nodejs.org](https://nodejs.org)).
+Il vous faut **Node.js 20 ou plus** ([nodejs.org](https://nodejs.org)) et une base
+**PostgreSQL** — gratuite chez [Neon](https://neon.tech) ou [Supabase](https://supabase.com)
+(quelques clics, aucune carte bancaire requise).
 Ouvrez un terminal dans ce dossier et tapez, dans l'ordre :
 
 ```bash
@@ -17,7 +19,8 @@ npm install                 # installe les dépendances
 cp .env.example .env        # crée votre fichier de configuration
 ```
 
-Ouvrez `.env` et remplacez la valeur de `AUTH_SECRET` par une clé aléatoire.
+Ouvrez `.env` et remplacez `DATABASE_URL` par l'adresse de connexion de votre
+base PostgreSQL, puis la valeur de `AUTH_SECRET` par une clé aléatoire.
 Pour en générer une :
 
 ```bash
@@ -75,7 +78,7 @@ src/middleware.ts         Blocage de /admin sans session valide
 ```
 
 **Technologies** : Next.js 15 (App Router, React 19, TypeScript), Prisma,
-SQLite ou PostgreSQL, Tailwind CSS 4, zod pour la validation, jose + bcrypt
+PostgreSQL, Tailwind CSS 4, zod pour la validation, jose + bcrypt
 pour l'authentification. Aucune dépendance payante, aucun service tiers obligatoire.
 
 ---
@@ -131,8 +134,7 @@ Pour recevoir en plus un e-mail à chaque demande, ajoutez un service d'envoi
 
 ## 7. Sauvegardes
 
-- **SQLite** : le fichier `prisma/dev.db` contient tout. Copiez-le régulièrement.
-- **PostgreSQL** : `pg_dump -Fc "$DATABASE_URL" > sauvegarde.dump`
+- **Base PostgreSQL** : `pg_dump -Fc "$DATABASE_URL" > sauvegarde.dump`
 - Les photos envoyées sont dans `public/uploads/` : à sauvegarder aussi.
 
 ---

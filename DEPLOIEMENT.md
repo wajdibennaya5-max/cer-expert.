@@ -11,8 +11,7 @@ Deux chemins possibles. Le premier est le plus simple si vous n'avez pas de serv
 1. Créez un compte sur [github.com](https://github.com) et déposez-y ce dossier.
 2. Créez un compte sur [vercel.com](https://vercel.com), puis « New Project » et choisissez votre dépôt.
 3. Créez une base PostgreSQL gratuite chez [Neon](https://neon.tech) ou [Supabase](https://supabase.com). Copiez l'adresse de connexion (`postgresql://…`).
-4. Dans `prisma/schema.prisma`, remplacez `provider = "sqlite"` par `provider = "postgresql"`.
-5. Dans Vercel → Settings → Environment Variables, ajoutez :
+4. Dans Vercel → Settings → Environment Variables, ajoutez :
 
    | Nom | Valeur |
    |---|---|
@@ -20,8 +19,8 @@ Deux chemins possibles. Le premier est le plus simple si vous n'avez pas de serv
    | `AUTH_SECRET` | une clé aléatoire (voir README, §1) |
    | `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine.com` |
 
-6. Lancez le déploiement. La commande `npm run build` applique les migrations automatiquement.
-7. Une fois en ligne, créez votre compte propriétaire depuis votre ordinateur :
+5. Lancez le déploiement. La commande `npm run build` applique les migrations automatiquement.
+6. Une fois en ligne, créez votre compte propriétaire depuis votre ordinateur :
 
    ```bash
    DATABASE_URL="postgresql://…" npm run db:seed

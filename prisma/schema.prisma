@@ -1,16 +1,16 @@
 // Schema de base de donnees - Cuivre & Courant
-// Provider par defaut : SQLite (zero installation, ideal pour demarrer).
-// Pour passer en PostgreSQL en production : remplacer provider par "postgresql"
-// et definir DATABASE_URL="postgresql://..." dans .env, puis `npx prisma migrate deploy`.
-// Note : SQLite ne gere pas les enums Prisma -> les statuts sont des String
-// dont les valeurs autorisees sont centralisees dans src/lib/constants.ts.
+// Provider : PostgreSQL (requis pour un deploiement Vercel, disque non persistant).
+// Definir DATABASE_URL="postgresql://..." dans .env (local) ou dans les
+// variables d'environnement Vercel, puis `npx prisma migrate deploy`.
+// Note : les statuts restent des String (et non des enums Prisma) ; valeurs
+// autorisees centralisees dans src/lib/constants.ts.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
